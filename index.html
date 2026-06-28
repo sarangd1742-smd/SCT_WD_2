@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stopwatch App</title>
+
+    <!-- This line links our CSS file to the HTML -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+
+    <!-- Main wrapper: everything sits inside this box -->
+    <div class="container">
+
+      <!-- App title -->
+      <h1 class="title">⏱ Stopwatch</h1>
+
+      <!-- 
+        The display area shows the time.
+        We give each part an "id" so JavaScript can find and update it. 
+      -->
+      <div class="display">
+        <span id="minutes">00</span>
+        <span class="colon">:</span>
+        <span id="seconds">00</span>
+        <span class="colon">.</span>
+        <span id="milliseconds">00</span>
+      </div>
+
+      <!-- 
+        Buttons to control the stopwatch.
+        The "onclick" tells which JS function to run when clicked.
+      -->
+      <div class="buttons">
+        <button id="startBtn"   onclick="startStop()">Start</button>
+        <button id="lapBtn"     onclick="recordLap()" disabled>Lap</button>
+        <button id="resetBtn"   onclick="resetWatch()" disabled>Reset</button>
+      </div>
+
+      <!-- 
+        Lap list section — hidden at first, shown when laps are recorded.
+        The <ol> tag creates a numbered list. JS will add <li> items inside it.
+      -->
+      <div class="lap-section" id="lapSection">
+        <h2 class="lap-heading">Lap Times</h2>
+        <ol id="lapList"></ol>
+      </div>
+
+    </div>
+
+    <!-- 
+      This links our JavaScript file — always put it at the BOTTOM
+      so the HTML loads first before the script runs.
+    -->
+    <script src="script.js"></script>
+
+  </body>
+</html>

@@ -1,0 +1,270 @@
+/* ============================================
+   GLOBAL RESET & FONTS
+   ============================================
+   * means "apply to everything on the page"
+   box-sizing: border-box makes sizing predictable
+   (padding stays INSIDE the element's width)
+*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Import a Google Font — Orbitron looks techy/digital */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;500;600&display=swap');
+
+/* ============================================
+   BODY — the full page background
+   ============================================
+   We use a dark theme with a radial gradient
+   (circle of light that fades to dark)
+*/
+body {
+  min-height: 100vh;          /* vh = viewport height, 100vh = full screen */
+  background: #0f0f1a;        /* very dark navy background */
+  display: flex;              /* flexbox = easy centering */
+  align-items: center;        /* vertical center */
+  justify-content: center;    /* horizontal center */
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ============================================
+   CONTAINER — the main card/panel
+   ============================================
+*/
+.container {
+  background: #1a1a2e;        /* slightly lighter dark */
+  border: 1px solid #2d2d4e;
+  border-radius: 24px;        /* rounded corners */
+  padding: 40px 48px;
+  width: 420px;
+  text-align: center;
+  position: relative;         /* lets us use ::before for decoration */
+  box-shadow: 0 0 60px rgba(99, 102, 241, 0.12); /* soft purple glow */
+}
+
+/* Decorative top accent line */
+.container::before {
+  content: '';                /* empty element used for decoration */
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #6366f1, transparent);
+  border-radius: 2px;
+}
+
+/* ============================================
+   TITLE
+*/
+.title {
+  font-family: 'Orbitron', monospace;
+  font-size: 22px;
+  font-weight: 700;
+  color: #a5b4fc;             /* light purple */
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+}
+
+/* ============================================
+   TIME DISPLAY — the big digits
+*/
+.display {
+  background: #0f0f1a;
+  border: 1px solid #2d2d4e;
+  border-radius: 16px;
+  padding: 28px 24px;
+  margin-bottom: 28px;
+  display: flex;              /* line up all the spans in a row */
+  align-items: center;
+  justify-content: center;
+  gap: 4px;                   /* small gap between each element */
+}
+
+/* The MM, SS, ms digit groups */
+.display span {
+  font-family: 'Orbitron', monospace;
+  font-size: 52px;
+  font-weight: 900;
+  color: #e2e8f0;             /* near white */
+  letter-spacing: 2px;
+  min-width: 80px;            /* keeps layout stable as numbers change */
+  text-align: center;
+  /* Text shadow = subtle purple glow on digits */
+  text-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+}
+
+/* The colon ":" and dot "." separators */
+.colon {
+  font-family: 'Orbitron', monospace;
+  font-size: 40px !important; /* override the span rule above */
+  font-weight: 900;
+  color: #6366f1 !important;  /* purple separators */
+  min-width: auto !important; /* don't stretch separators */
+  animation: blink 1s step-end infinite; /* blinking animation */
+  padding: 0 2px;
+}
+
+/* Blink animation: goes invisible at 50% of the cycle */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+
+/* ============================================
+   BUTTONS ROW
+*/
+.buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+/* All buttons share these base styles */
+button {
+  flex: 1;                    /* each button takes equal width */
+  padding: 14px 8px;
+  border: 1px solid #3d3d6b;
+  border-radius: 12px;
+  background: #252545;
+  color: #a5b4fc;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;            /* shows hand cursor on hover */
+  transition: all 0.2s ease; /* smooth animation on hover */
+  text-transform: uppercase;
+}
+
+/* Hover effect — slightly lighter background */
+button:hover:not(:disabled) {
+  background: #2d2d55;
+  border-color: #6366f1;
+  color: #c7d2fe;
+  transform: translateY(-2px); /* tiny upward lift */
+}
+
+/* Pressed/click effect */
+button:active:not(:disabled) {
+  transform: translateY(0px);
+}
+
+/* Disabled buttons look faded */
+button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Start button — green accent when active */
+#startBtn.running {
+  background: #14532d;
+  border-color: #22c55e;
+  color: #86efac;
+}
+
+/* Stop state for start button — red accent */
+#startBtn.stopped {
+  background: #450a0a;
+  border-color: #ef4444;
+  color: #fca5a5;
+}
+
+/* ============================================
+   LAP SECTION
+*/
+.lap-section {
+  display: none;              /* hidden until JS shows it */
+  text-align: left;
+  border-top: 1px solid #2d2d4e;
+  padding-top: 20px;
+  max-height: 220px;          /* fixed height — scrollable */
+  overflow-y: auto;           /* scroll if more laps than fit */
+}
+
+/* Show the section when JS adds class "visible" */
+.lap-section.visible {
+  display: block;
+}
+
+.lap-heading {
+  font-family: 'Orbitron', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #6366f1;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+/* The numbered list */
+#lapList {
+  list-style: none;           /* remove default bullet points */
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Each lap row */
+#lapList li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0f0f1a;
+  border: 1px solid #2d2d4e;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  animation: slideIn 0.3s ease; /* animate in when added */
+}
+
+/* Lap number label (left side) */
+#lapList li .lap-num {
+  color: #6366f1;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* Lap time value (right side) */
+#lapList li .lap-time {
+  font-family: 'Orbitron', monospace;
+  color: #c7d2fe;
+  font-size: 14px;
+}
+
+/* Fastest lap highlighted green */
+#lapList li.fastest {
+  border-color: #22c55e;
+  background: #052e16;
+}
+
+/* Slowest lap highlighted red */
+#lapList li.slowest {
+  border-color: #ef4444;
+  background: #1c0202;
+}
+
+/* Slide-in animation for new laps */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ============================================
+   SCROLLBAR STYLING (for the lap section)
+*/
+.lap-section::-webkit-scrollbar {
+  width: 4px;
+}
+.lap-section::-webkit-scrollbar-track {
+  background: transparent;
+}
+.lap-section::-webkit-scrollbar-thumb {
+  background: #3d3d6b;
+  border-radius: 4px;
+}
